@@ -1,0 +1,259 @@
+{
+  "info": {
+    "name": "Product API - RestFullApiAssignment",
+    "description": "Postman collection for Product REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "item": [
+        {
+          "name": "Add Product - Wireless Mouse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Wireless Mouse\",\n  \"description\": \"Ergonomic wireless mouse with USB receiver\",\n  \"price\": 29.99,\n  \"category\": \"Electronics\",\n  \"stockQuantity\": 100,\n  \"brand\": \"Logitech\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/addProduct",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "addProduct"]
+            },
+            "description": "Create a new product. ID is auto-generated."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Product - Mechanical Keyboard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"description\": \"RGB mechanical gaming keyboard with Cherry MX switches\",\n  \"price\": 89.99,\n  \"category\": \"Electronics\",\n  \"stockQuantity\": 50,\n  \"brand\": \"Corsair\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/addProduct",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "addProduct"]
+            },
+            "description": "Create another sample product."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Product - USB-C Hub",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"USB-C Hub\",\n  \"description\": \"7-in-1 USB-C hub with HDMI, USB 3.0, and SD card reader\",\n  \"price\": 45.50,\n  \"category\": \"Accessories\",\n  \"stockQuantity\": 75,\n  \"brand\": \"Anker\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/addProduct",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "addProduct"]
+            },
+            "description": "Create another sample product."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Read Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/getProducts",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "getProducts"]
+            },
+            "description": "Retrieve all products from the database."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/getProductById/1",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "getProductById", "1"]
+            },
+            "description": "Retrieve a product by its ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Search By Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/search?category=Electronics",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "search"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Electronics"
+                }
+              ]
+            },
+            "description": "Search products by category name."
+          },
+          "response": []
+        },
+        {
+          "name": "Search By Price And Brand",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/searchByPriceAndBrand?price=29.99&brand=Logitech",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "searchByPriceAndBrand"],
+              "query": [
+                {
+                  "key": "price",
+                  "value": "29.99"
+                },
+                {
+                  "key": "brand",
+                  "value": "Logitech"
+                }
+              ]
+            },
+            "description": "Search products by price and brand."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Update Product",
+      "item": [
+        {
+          "name": "Update Product By ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Wireless Mouse Pro\",\n  \"description\": \"Ergonomic wireless mouse with USB receiver - Updated version\",\n  \"price\": 39.99,\n  \"category\": \"Electronics\",\n  \"stockQuantity\": 150,\n  \"brand\": \"Logitech\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/updateProduct/1",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "updateProduct", "1"]
+            },
+            "description": "Update an existing product by ID."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Delete Product",
+      "item": [
+        {
+          "name": "Delete Product By ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/deleteProduct/1",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "products", "deleteProduct", "1"]
+            },
+            "description": "Delete a product by ID."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
